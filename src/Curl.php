@@ -358,7 +358,11 @@ class Curl
                 \CURLOPT_PROGRESSFUNCTION => null
             ]);
             \curl_reset($this->curl);
-            \curl_close($this->curl);
+            
+            if (PHP_VERSION_ID < 80500) {
+                \curl_close($this->curl);
+            }
+            
             $this->curl = null;
         }
         return !empty($this->exec);
