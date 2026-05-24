@@ -1,8 +1,9 @@
 {
     "name": "initphp/curl",
-    "description": "Curl Library",
+    "description": "Curl Library (DEPRECATED — use initphp/http:^2.2 for HTTP requests)",
     "type": "library",
     "license": "MIT",
+    "abandoned": "initphp/http",
     "autoload": {
         "psr-4": {
             "InitPHP\\Curl\\": "src/"

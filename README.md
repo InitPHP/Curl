@@ -1,5 +1,41 @@
 # InitPHP Curl
 
+> ## ⚠️ DEPRECATED — Use [`initphp/http`](https://github.com/InitPHP/HTTP) instead
+>
+> As part of the InitPHP package consolidation, **this package has been retired in favor of [`initphp/http`](https://github.com/InitPHP/HTTP) starting with version 2.2.** The consolidated package ships a PSR-18 HTTP client (`\InitPHP\HTTP\Client\Client`) that calls `ext-curl` directly and is the supported way to issue HTTP requests in the InitPHP ecosystem.
+>
+> This repository is kept read-only for historical reference. **No further updates will be released.**
+>
+> ### Migration
+>
+> There is **no drop-in replacement** for `\InitPHP\Curl\Curl` — the canonical client speaks PSR-7 / PSR-18 rather than exposing a thin cURL builder. Two paths exist:
+>
+> 1. **You used this package to issue HTTP requests.** Move to the canonical PSR-18 client:
+>
+>    ```php
+>    // Before
+>    use InitPHP\Curl\Curl;
+>    $curl = new Curl();
+>    $curl->setUrl('https://example.com')
+>         ->setMethod('GET')
+>         ->handler();
+>    $body = $curl->getResponse()['body'];
+>
+>    // After
+>    use InitPHP\HTTP\Client\Client;
+>    use InitPHP\HTTP\Message\Request;
+>
+>    $client   = new Client();
+>    $response = $client->sendRequest(new Request('GET', 'https://example.com'));
+>    $body     = (string) $response->getBody();
+>    ```
+>
+> 2. **You used this package for non-HTTP cURL operations** (FTP, SMTP, file uploads to custom endpoints, etc.). A thin wrapper around the cURL extension does not warrant its own package — call `curl_init()` / `curl_setopt()` / `curl_exec()` directly, or pull in a more capable library (e.g. `guzzlehttp/guzzle`, `symfony/http-client`).
+>
+> Composer declares a `replace` from `initphp/http:^2.2` to this package, so the two will not be installed side-by-side once you depend on the consolidated package.
+
+---
+
 Curl library to help you make advanced HTTP requests with PHP.
 
 [![Latest Stable Version](http://poser.pugx.org/initphp/curl/v)](https://packagist.org/packages/initphp/curl) [![Total Downloads](http://poser.pugx.org/initphp/curl/downloads)](https://packagist.org/packages/initphp/curl) [![Latest Unstable Version](http://poser.pugx.org/initphp/curl/v/unstable)](https://packagist.org/packages/initphp/curl) [![License](http://poser.pugx.org/initphp/curl/license)](https://packagist.org/packages/initphp/curl) [![PHP Version Require](http://poser.pugx.org/initphp/curl/require/php)](https://packagist.org/packages/initphp/curl)
